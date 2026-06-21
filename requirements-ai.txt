@@ -1,0 +1,7 @@
+-r requirements.txt
+langchain>=0.2,<0.4
+langgraph>=0.2,<0.4
+langchain-groq>=0.1,<1.0
+langchain-google-genai>=1.0,<3.0
+xgboost>=2.0,<4.0
+scikit-learn>=1.4,<2.0

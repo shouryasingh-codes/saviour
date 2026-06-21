@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SAVIOUR 5.0 | Corporate Communication Simulator</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">SV</span>
+            <div>
+                <strong>SAVIOUR 5.0</strong>
+                <small>Communication Simulator</small>
+            </div>
+        </div>
+        <nav class="journey" aria-label="Session steps">
+            <span class="journey-item active" data-step="welcome">01 Start</span>
+            <span class="journey-item" data-step="assessment">02 Assess</span>
+            <span class="journey-item" data-step="simulation">03 Simulate</span>
+            <span class="journey-item" data-step="summary">04 Review</span>
+        </nav>
+    </header>
+
+    <main class="shell">
+        <section id="welcome" class="screen active welcome-grid">
+            <div class="hero">
+                <p class="eyebrow">Corporate World Room</p>
+                <h1>Practise the conversations that shape your career.</h1>
+                <p class="lead">
+                    Take a short communication assessment, enter a meeting matched to
+                    your level, and finish with specific coaching plus a rewritten better answer.
+                </p>
+                <button class="primary" id="begin-button">Start communication test</button>
+            </div>
+            <aside class="preview-card">
+                <p class="eyebrow">Your session</p>
+                <div class="flow-item">
+                    <strong>5</strong>
+                    <span>Assessment prompts</span>
+                </div>
+                <div class="flow-item">
+                    <strong>3</strong>
+                    <span>Meeting responses</span>
+                </div>
+                <div class="flow-item">
+                    <strong>1</strong>
+                    <span>Actionable report</span>
+                </div>
+                <div class="meeting-preview">
+                    <span>Boss</span>
+                    <p>Give me a clear update on the release delay.</p>
+                </div>
+            </aside>
+        </section>
+
+        <section id="assessment" class="screen">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Communication Test</p>
+                    <h2>Show how you explain, update, and simplify.</h2>
+                </div>
+                <p class="quiet">Your five answers define the meeting difficulty.</p>
+            </div>
+            <form id="assessment-form">
+                <div id="question-list" class="question-list"></div>
+                <div class="form-actions">
+                    <p id="assessment-error" class="error" role="alert"></p>
+                    <button class="primary" type="submit" id="assessment-submit">Calculate my level</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="level" class="screen result-layout">
+            <div class="result-card">
+                <p class="eyebrow">Assessment Complete</p>
+                <div class="level-orb">
+                    <strong id="level-score">0</strong>
+                    <span>/ 100</span>
+                </div>
+                <h2 id="level-name">Intermediate</h2>
+                <p id="level-message" class="lead small"></p>
+                <button class="primary" id="enter-room-button">Enter corporate room</button>
+            </div>
+            <div class="score-stack" id="assessment-scores"></div>
+        </section>
+
+        <section id="simulation" class="screen room-layout">
+            <div class="room">
+                <div class="section-head compact">
+                    <div>
+                        <p class="eyebrow">Live Simulation</p>
+                        <h2>Delayed dashboard release meeting</h2>
+                    </div>
+                    <div class="pill">
+                        <span id="room-level">Intermediate</span>
+                        <span id="turn-count">Turn 1 of 3</span>
+                    </div>
+                </div>
+                <div id="conversation" class="conversation" aria-live="polite"></div>
+                <form id="reply-form" class="reply-form">
+                    <label for="reply-input">Your response</label>
+                    <textarea id="reply-input" rows="4" placeholder="Respond professionally with facts, action, and timeline."></textarea>
+                    <div class="form-actions">
+                        <p id="reply-error" class="error" role="alert"></p>
+                        <button class="primary" id="reply-submit" type="submit">Send response</button>
+                    </div>
+                </form>
+            </div>
+            <aside class="coach-panel">
+                <p class="eyebrow">Coach Panel</p>
+                <div class="empty-feedback" id="feedback-empty">
+                    Submit your first meeting response to see live coaching.
+                </div>
+                <div id="feedback-card" class="feedback-card hidden">
+                    <div class="latest-score">
+                        <strong id="latest-score">0</strong>
+                        <span id="latest-label">Moderate</span>
+                    </div>
+                    <div id="criteria-bars" class="criteria"></div>
+                    <h3>Improve next</h3>
+                    <p id="improve-tip"></p>
+                </div>
+            </aside>
+        </section>
+
+        <section id="summary" class="screen summary-layout">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Session Report</p>
+                    <h2>Your coaching brief is ready.</h2>
+                </div>
+                <button class="secondary" id="restart-button">Start new session</button>
+            </div>
+            <div class="summary-grid">
+                <article class="summary-highlight">
+                    <p class="eyebrow">Simulation Score</p>
+                    <strong id="final-score">0</strong>
+                    <span id="final-level">Intermediate room</span>
+                    <p id="progress-hint"></p>
+                </article>
+                <article class="summary-card">
+                    <h3>Skill snapshot</h3>
+                    <div id="summary-bars" class="criteria summary-bars"></div>
+                </article>
+                <article class="summary-card next-step">
+                    <h3>Coaching outcome</h3>
+                    <dl>
+                        <dt>Strongest skill</dt>
+                        <dd id="strongest-skill"></dd>
+                        <dt>Weakest skill</dt>
+                        <dd id="weakest-skill"></dd>
+                        <dt>Next practice move</dt>
+                        <dd id="next-suggestion"></dd>
+                    </dl>
+                </article>
+                <article class="summary-card rewrite-card">
+                    <h3>Rewritten better version</h3>
+                    <p id="weakest-prompt" class="prompt-line"></p>
+                    <p id="rewritten-answer"></p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">SAVIOUR 5.0 MVP | Private local practice session</footer>
+    <script src="/app.js"></script>
+</body>
+</html>
